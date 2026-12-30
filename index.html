@@ -787,7 +787,7 @@
         .hero {
             display: grid;
             min-height: 0;
-            grid-template-columns: minmax(0, 1fr) 176px;
+            grid-template-columns: minmax(0, 1fr) 188px;
             align-items: start;
             gap: 42px;
             overflow: visible;
@@ -876,10 +876,12 @@
         .social-link::after { margin-left: 3px; }
 
         .hero-photo {
-            width: 176px;
-            height: 176px;
+            width: 188px;
+            height: 188px;
             min-height: 0;
-            margin: 0;
+            margin: 36px 0 0;
+            position: relative;
+            left: -16px;
             overflow: hidden;
             border-radius: 50%;
             background: #f2f2f2;
@@ -1046,7 +1048,7 @@
         .resume-card h3 { grid-column: 1; grid-row: 1; margin: 0; }
         .resume-card .resume-period { grid-column: 1; grid-row: 2; }
 
-        .resume-card .certificate-link {
+        .resume-card .activity-link {
             grid-column: 1;
             grid-row: 3;
             justify-self: start;
@@ -1118,8 +1120,8 @@
         @media (max-width: 760px) {
             .container { width: min(100% - 32px, 1040px); }
             .nav-links { gap: 14px; }
-            .hero { grid-template-columns: minmax(0, 1fr) 132px; gap: 24px; padding-top: 22px; }
-            .hero-photo { width: 132px; height: 132px; }
+            .hero { grid-template-columns: minmax(0, 1fr) 140px; gap: 24px; padding-top: 22px; }
+            .hero-photo { width: 140px; height: 140px; margin-top: 23px; left: -8px; }
             .header-line { display: block; }
             .project,
             .resume-card,
@@ -1131,8 +1133,8 @@
             .brand-label { display: inline; }
             .nav-links a:not(.nav-cta) { display: none; }
             main { padding-top: 16px; }
-            .hero { grid-template-columns: minmax(0, 1fr) 100px; gap: 14px; padding: 20px 0 35px; }
-            .hero-photo { width: 100px; height: 100px; }
+            .hero { grid-template-columns: minmax(0, 1fr) 106px; gap: 14px; padding: 20px 0 35px; }
+            .hero-photo { width: 106px; height: 106px; margin-top: 14px; left: 0; }
             h1 { font-size: 38px; }
             .role { font-size: 13px; }
             .contact-link {
@@ -1159,7 +1161,7 @@
 
         @media print {
             .hero { grid-template-columns: minmax(0, 1fr) 100px; }
-            .hero-photo { width: 100px; height: 100px; }
+            .hero-photo { width: 100px; height: 100px; margin-top: 0; left: 0; }
         }
     </style>
 </head>
@@ -1369,6 +1371,10 @@
                                 <h4>앱인토스 출시 및 실사용자 확보</h4>
                                 <p>빠른 서비스 출시를 위해 앱인토스에 미니앱을 배포하고, <strong class="metric">실사용자 1,000명</strong>을 확보했습니다.</p>
                             </div>
+                            <div class="achievement">
+                                <h4>사용자 행동 이벤트 수집 및 시각화</h4>
+                                <p>사용자 행동을 수집하는 이벤트 API를 구현하고, 수집한 데이터를 Google Sheets와 연동해 서비스 이용 패턴을 시각적으로 확인할 수 있도록 개선했습니다.</p>
+                            </div>
                         </div>
                     </div>
                 </article>
@@ -1389,21 +1395,38 @@
                     <p class="resume-kicker">Community</p>
                     <h3>IT's TIME (it 연합동아리 잇타)</h3>
                     <p class="resume-period">2026.03 - 2027.01 · 11개월</p>
-                    <ul><li>9th Backend Developer · 수료</li><li>10th Backend Developer · 활동 중</li></ul>
+                    <a class="project-link activity-link" href="https://www.instagram.com/its_stime_/" target="_blank" rel="noopener">잇타 인스타그램</a>
+                    <ul>
+                        <li>9th Backend Developer · 수료</li>
+                        <li>10th Backend Developer · 활동 중</li>
+                        <li>
+                            IT's TIME plus 1기 · 활동 중<br>
+                            잇타 자체 서비스를 제작하고 지속적으로 운영하는 공식 프로덕트팀
+                        </li>
+                    </ul>
                 </article>
 
                 <article class="resume-card reveal">
                     <p class="resume-kicker">Community</p>
-                    <h3>GDG on Campus HUFS</h3>
+                    <h3>Google Developer Groups on Campus HUFS</h3>
                     <p class="resume-period">2026.08 - 2027.09 · 1년 2개월</p>
+                    <a class="project-link activity-link" href="https://gdg.hufs.ac.kr/" target="_blank" rel="noopener">GDG HUFS 홈페이지</a>
                     <p>Core Member로 활동하며 기술 세션과 스터디 운영을 지원하고, 개발 경험과 기술 지식을 공유하는 교내 개발자 커뮤니티 활성화에 기여하고 있습니다.</p>
+                </article>
+
+                <article class="resume-card reveal">
+                    <p class="resume-kicker">Problem Setter</p>
+                    <h3>HUFS CODEFESTIVAL 8</h3>
+                    <p class="resume-period">2026.12 · 한국외국어대학교 AI교육단</p>
+                    <a class="project-link activity-link" href="certificates/hufs-codefestival-8-appointment.pdf" target="_blank" rel="noopener" aria-label="HUFS CODEFESTIVAL 8 출제자 임명장 PDF (새 탭)">임명장 PDF</a>
+                    <p>한국외국어대학교 AI교육단이 주최하고 Google Developer Groups on Campus HUFS와 HUFSTORY가 주관한 교내 대회에서 AI 트랙 문제 출제를 담당했습니다.</p>
                 </article>
 
                 <article class="resume-card reveal">
                     <p class="resume-kicker">Hackathon</p>
                     <h3>LG Aimers 9기</h3>
                     <p class="resume-period">2026.08.05 – 2026.09.02 · LG AI Research</p>
-                    <a class="project-link certificate-link" href="certificates/lg-aimers-9.pdf" target="_blank" rel="noopener" aria-label="LG Aimers 9기 증빙 PDF (새 탭)">증빙 PDF</a>
+                    <a class="project-link activity-link" href="certificates/lg-aimers-9.pdf" target="_blank" rel="noopener" aria-label="LG Aimers 9기 증빙 PDF (새 탭)">증빙 PDF</a>
                     <p>Phase II 온라인 해커톤에서 재고 확보 성공 확률을 예측하는 머신러닝 모델을 개발했습니다. 데이터 전처리, 탐색적 데이터 분석(EDA), 특성 엔지니어링 및 모델 성능 평가를 수행했습니다.</p>
                 </article>
 
@@ -1470,7 +1493,7 @@
                     <p class="resume-kicker">NVIDIA</p>
                     <h3>NVIDIA 딥러닝의 기초</h3>
                     <p class="resume-period">2026.07.13</p>
-                    <a class="project-link certificate-link" href="certificates/nvidia-deep-learning.pdf" target="_blank" rel="noopener" aria-label="NVIDIA 딥러닝의 기초 증빙 PDF (새 탭)">증빙 PDF</a>
+                    <a class="project-link activity-link" href="certificates/nvidia-deep-learning.pdf" target="_blank" rel="noopener" aria-label="NVIDIA 딥러닝의 기초 증빙 PDF (새 탭)">증빙 PDF</a>
                     <p>딥러닝 기초 교육과정을 수료했습니다. 신경망 구조, 데이터 전처리, 모델 학습·최적화 및 성능 평가의 기본을 학습했습니다.</p>
                 </article>
             </div>

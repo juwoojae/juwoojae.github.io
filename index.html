@@ -18,7 +18,7 @@
     <meta name="twitter:image" content="https://juwoojae.github.io/image/og.png">
     <link rel="canonical" href="https://juwoojae.github.io/">
     <title>주우재 | AI-native Backend Developer</title>
-    <link rel="icon" href="image/myprofile.png" type="image/png">
+    <link rel="icon" href="image/profile-portrait.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -738,7 +738,7 @@
     <style>
         /* Resume-like refinement: quiet typography, flat rows, and compact spacing. */
         :root {
-            --ink: #1d1d1f;
+            --ink: #1d1d1d;
             --ink-soft: #737373;
             --navy: #344968;
             --blue: #344968;
@@ -787,7 +787,7 @@
         .hero {
             display: grid;
             min-height: 0;
-            grid-template-columns: minmax(0, 1fr) 156px;
+            grid-template-columns: minmax(0, 1fr) 176px;
             align-items: start;
             gap: 42px;
             overflow: visible;
@@ -799,6 +799,9 @@
         }
 
         .hero-copy { padding: 0; }
+
+        .hero .eyebrow { color: var(--ink); }
+        .hero .eyebrow::before { background: currentColor; }
 
         h1 {
             font-family: "Noto Sans KR", sans-serif;
@@ -833,7 +836,9 @@
             line-height: 1.85;
         }
 
-        .contact-row { margin: 0; gap: 0; }
+        .contact-row { margin: 14px 0 0; gap: 0; }
+
+        .contact-link:first-child { margin-left: 0; padding-left: 0; border-left: 0; }
 
         .contact-link {
             gap: 0;
@@ -871,8 +876,8 @@
         .social-link::after { margin-left: 3px; }
 
         .hero-photo {
-            width: 156px;
-            height: 156px;
+            width: 176px;
+            height: 176px;
             min-height: 0;
             margin: 0;
             overflow: hidden;
@@ -887,7 +892,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: 51% 72%;
+            object-position: 50% 34%;
             filter: none;
             transform: none;
         }
@@ -1041,6 +1046,12 @@
         .resume-card h3 { grid-column: 1; grid-row: 1; margin: 0; }
         .resume-card .resume-period { grid-column: 1; grid-row: 2; }
 
+        .resume-card .certificate-link {
+            grid-column: 1;
+            grid-row: 3;
+            justify-self: start;
+        }
+
         .resume-card p:last-child,
         .resume-card ul,
         .resume-card.accent p:last-child,
@@ -1106,11 +1117,9 @@
         @media (max-width: 760px) {
             .container { width: min(100% - 32px, 1040px); }
             .nav-links { gap: 14px; }
-            .hero { grid-template-columns: minmax(0, 1fr) 118px; gap: 24px; padding-top: 22px; }
-            .hero-photo { width: 118px; height: 118px; }
+            .hero { grid-template-columns: minmax(0, 1fr) 132px; gap: 24px; padding-top: 22px; }
+            .hero-photo { width: 132px; height: 132px; }
             .header-line { display: block; }
-            .contact-row { margin-top: 6px; }
-            .contact-link:first-child { margin-left: 0; padding-left: 0; border-left: 0; }
             .project,
             .resume-card,
             .resume-card.accent { grid-template-columns: 210px minmax(0, 1fr); gap: 24px; }
@@ -1121,11 +1130,18 @@
             .brand-label { display: inline; }
             .nav-links a:not(.nav-cta) { display: none; }
             main { padding-top: 16px; }
-            .hero { grid-template-columns: 1fr 90px; gap: 18px; padding: 20px 0 35px; }
-            .hero-photo { width: 90px; height: 90px; }
+            .hero { grid-template-columns: minmax(0, 1fr) 100px; gap: 14px; padding: 20px 0 35px; }
+            .hero-photo { width: 100px; height: 100px; }
             h1 { font-size: 38px; }
             .role { font-size: 13px; }
-            .contact-row { display: none; }
+            .contact-link {
+                min-width: 0;
+                margin: 0;
+                padding: 0;
+                border: 0;
+                font-size: 12px;
+                overflow-wrap: anywhere;
+            }
             .social-row { margin-top: 8px; }
             .intro { grid-column: 1 / -1; font-size: 13px; }
             .section { padding-top: 44px; }
@@ -1139,126 +1155,10 @@
             .resume-card ul { margin-top: 10px; }
             .education-card { grid-template-columns: 1fr; gap: 20px; }
         }
-    </style>
-    <style>
-        /* Keep the selected intro composition; the resume body stays compact. */
-        .hero {
-            min-height: 600px;
-            grid-template-columns: minmax(0, 1.8fr) minmax(300px, 0.95fr);
-            align-items: stretch;
-            gap: 0;
-            overflow: hidden;
-            padding: 0;
-            border: 0;
-            border-radius: 0;
-            background: #fff;
-        }
 
-        .hero-copy {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 54px 42px 54px 0;
-        }
-
-        .eyebrow {
-            display: flex;
-            margin: 0 0 18px;
-            color: #637da9;
-            font-size: 12px;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-        }
-
-        .eyebrow::before { display: block; width: 34px; }
-
-        .hero h1 {
-            font-size: clamp(54px, 7vw, 76px);
-            line-height: 1;
-        }
-
-        .hero .role {
-            margin: 19px 0 0;
-            color: #637da9;
-            font-size: 19px;
-            font-weight: 700;
-        }
-
-        .hero .intro {
-            max-width: 590px;
-            margin: 34px 0 0;
-            color: #3f495c;
-            font-size: 15px;
-            line-height: 1.95;
-        }
-
-        .hero .contact-row {
-            display: flex;
-            margin-top: 28px;
-            gap: 10px;
-        }
-
-        .hero .contact-link {
-            gap: 8px;
-            margin: 0;
-            padding: 9px 13px;
-            border: 0;
-            border-radius: 999px;
-            color: #233451;
-            background: #eef2f7;
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .hero .contact-dot { display: block; }
-
-        .hero .social-row {
-            margin-top: 12px;
-            gap: 9px;
-        }
-
-        .hero .social-link {
-            padding: 0;
-            border-radius: 0;
-            color: #566075;
-            background: transparent;
-            font-size: 12px;
-        }
-
-        .hero .social-divider { display: block; }
-
-        .hero-photo {
-            width: auto;
-            height: auto;
-            min-height: 600px;
-            border-radius: 0;
-        }
-
-        .hero-photo::after,
-        .photo-caption { display: flex; }
-
-        .hero-photo::after { display: block; }
-
-        .hero-photo img {
-            object-position: 54% 72%;
-            filter: saturate(0.82) contrast(1.04);
-            transform: scale(1.02);
-        }
-
-        @media (max-width: 820px) {
-            .hero { grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.8fr); }
-            .hero-copy { padding: 45px 30px 45px 0; }
-            .hero .intro { margin-top: 25px; font-size: 14px; }
-        }
-
-        @media (max-width: 620px) {
-            .hero { grid-template-columns: 1fr; }
-            .hero-copy { padding: 38px 8px 42px; }
-            .hero-photo { width: 100%; height: 440px; min-height: 440px; }
-            .hero h1 { font-size: 56px; }
-            .hero .role { font-size: 17px; }
-            .hero .contact-row { display: flex; align-items: flex-start; }
-            .hero .contact-link { font-size: 11px; }
+        @media print {
+            .hero { grid-template-columns: minmax(0, 1fr) 100px; }
+            .hero-photo { width: 100px; height: 100px; }
         }
     </style>
 </head>
@@ -1307,11 +1207,7 @@
             </div>
 
             <figure class="hero-photo">
-                <img src="image/myprofile.png" alt="야경을 배경으로 서 있는 주우재의 프로필 사진">
-                <figcaption class="photo-caption">
-                    <span><span class="caption-kicker">Profile</span><span class="caption-title">Backend · AI collaboration</span></span>
-                    <span class="caption-year">2026</span>
-                </figcaption>
+                <img src="image/profile-portrait.png" alt="주우재의 프로필 사진" width="379" height="504">
             </figure>
         </section>
 
@@ -1452,6 +1348,29 @@
                         </div>
                     </div>
                 </article>
+                <article class="project reveal">
+                    <div class="project-meta">
+                        <span class="project-index">05</span>
+                        <h3>사계단지</h3>
+                        <p class="project-period">2026.09부터 총 2개월</p>
+                        <a class="project-link" href="https://github.com/ITTA-10th-Team2/sagye-danji-backend" target="_blank" rel="noreferrer">GitHub</a>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-summary">
+                            <p class="project-lead">계절별 활동을 추천하고 사진과 글로 일상을 기록하는 토스 미니앱</p>
+                            <p>백엔드 개발을 담당해 토스 익명 인증과 온보딩, 계절별 활동 추천, 사진 기록과 단지 꾸미기 API를 구현했습니다.</p>
+                            <div class="stack-list" aria-label="사계단지 기술 스택">
+                                <span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">Spring Data JPA</span><span class="tag">MySQL</span><span class="tag">Redis</span><span class="tag">Amazon S3</span><span class="tag">Google Sheets API</span>
+                            </div>
+                        </div>
+                        <div class="achievement-list">
+                            <div class="achievement">
+                                <h4>앱인토스 출시 및 실사용자 확보</h4>
+                                <p>빠른 서비스 출시를 위해 앱인토스에 미니앱을 배포하고, <strong class="metric">실사용자 1,000명</strong>을 확보했습니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -1477,6 +1396,14 @@
                     <h3>GDG on Campus HUFS</h3>
                     <p class="resume-period">2026.08 - 2027.09 · 1년 2개월</p>
                     <p>Core Member로 활동하며 기술 세션과 스터디 운영을 지원하고, 개발 경험과 기술 지식을 공유하는 교내 개발자 커뮤니티 활성화에 기여하고 있습니다.</p>
+                </article>
+
+                <article class="resume-card reveal">
+                    <p class="resume-kicker">Hackathon</p>
+                    <h3>LG Aimers 9기</h3>
+                    <p class="resume-period">2026.08.05 – 2026.09.02 · LG AI Research</p>
+                    <a class="project-link certificate-link" href="certificates/lg-aimers-9.pdf" target="_blank" rel="noopener" aria-label="LG Aimers 9기 증빙 PDF (새 탭)">증빙 PDF</a>
+                    <p>Phase II 온라인 해커톤에서 재고 확보 성공 확률을 예측하는 머신러닝 모델을 개발했습니다. 데이터 전처리, 탐색적 데이터 분석(EDA), 특성 엔지니어링 및 모델 성능 평가를 수행했습니다.</p>
                 </article>
 
                 <article class="resume-card reveal">
@@ -1524,9 +1451,27 @@
                     <p class="education-period">2022.03 - 2028.01 (재학 중)</p>
                 </div>
                 <div class="education-stats" aria-label="학점 정보">
-                    <div class="education-stat"><span>전공 학점</span><strong>3.71 / 4.5</strong></div>
+                    <div class="education-stat"><span>전공 평점</span><strong>3.89 / 4.50</strong></div>
                 </div>
             </article>
+        </section>
+
+        <section class="section" id="training" aria-labelledby="training-title">
+            <div class="section-heading">
+                <div class="section-title-wrap">
+                    <h2 id="training-title">교육 이수</h2>
+                </div>
+            </div>
+
+            <div class="resume-grid">
+                <article class="resume-card">
+                    <p class="resume-kicker">NVIDIA</p>
+                    <h3>NVIDIA 딥러닝의 기초</h3>
+                    <p class="resume-period">2026.07.13</p>
+                    <a class="project-link certificate-link" href="certificates/nvidia-deep-learning.pdf" target="_blank" rel="noopener" aria-label="NVIDIA 딥러닝의 기초 증빙 PDF (새 탭)">증빙 PDF</a>
+                    <p>딥러닝 기초 교육과정을 수료했습니다. 신경망 구조, 데이터 전처리, 모델 학습·최적화 및 성능 평가의 기본을 학습했습니다.</p>
+                </article>
+            </div>
         </section>
     </main>
 
